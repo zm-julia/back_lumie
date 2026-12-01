@@ -1,0 +1,25 @@
+# CONFIGURAÇÃO DO BANCO DE DADOS (MySQL local)
+DB_NAME=db_ecom
+DB_USER=root
+DB_PASS=senai
+DB_HOST=localhost
+DB_PORT=3306
+
+# (opcional) Em hospedagem na nuvem: endereço único do banco. Se preencher, ele vale no lugar das linhas DB_* acima.
+# MYSQL_URL=mysql://usuario:senha@host:3306/banco
+
+# CONFIGURAÇÃO DO SERVIDOR NODE
+PORT=3000
+
+# Só vale se existir uma pasta ../frontend ao lado (projeto único). Com o front em projeto separado, pode ignorar.
+SERVIR_FRONTEND=false
+
+# CONFIGURAÇÕES DE SEGURANÇA
+# Chave Secreta para Assinar o JSON Web Token (JWT)
+JWT_SECRET=minha_chave_super_secreta_do_sistema
+
+# Tempo de Expiração do Token (Ex: 1d, 8h, 30m)
+JWT_EXPIRES_IN=3h
+
+# Número de salt rounds para o bcrypt (Geralmente 10 a 12)
+BCRYPT_SALT_ROUNDS=10
