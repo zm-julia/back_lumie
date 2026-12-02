@@ -4,6 +4,7 @@ const { Pedido, ItemPedido, Produto, Estoque, Entrega, Usuario } = require('../m
 const pedidoController = {}
 
 const VALOR_FRETE = 10.0
+const FRETE_GRATIS_ACIMA_DE = 199.0   // compras com subtotal acima desse valor não pagam frete
 
 pedidoController.criar = async (req, res) => {
     
@@ -44,13 +45,16 @@ pedidoController.criar = async (req, res) => {
             itensValidados.push({ produto, estoque, quantidade: item.quantidade, precoUnitario, valorTotalItem })
         }
 
-        const valorTotal = valorSubtotal + VALOR_FRETE
+        // Frete grátis para compras acima de R$ 199 (compara em centavos para evitar erro de arredondamento)
+        const subtotalEmCentavos = Math.round(valorSubtotal * 100)
+        const valorFrete = subtotalEmCentavos > FRETE_GRATIS_ACIMA_DE * 100 ? 0 : VALOR_FRETE
+        const valorTotal = valorSubtotal + valorFrete
 
         const novoPedido = await Pedido.create({
             idUsuario,
             status: 'PENDENTE_PAGAMENTO',
             valorSubtotal,
-            valorFrete: VALOR_FRETE,
+            valorFrete,
             valorTotal
         }, { transaction: t })
 

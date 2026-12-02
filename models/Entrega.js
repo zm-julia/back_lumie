@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize')
-const db = require('../db/conn') 
+const db = require('../db/conn')
 
 const Entrega = db.define('entrega', {
     codEntrega: {
@@ -10,40 +10,40 @@ const Entrega = db.define('entrega', {
     idPedido: {
         type: DataTypes.INTEGER,
         allowNull: false,
-        unique: true, 
+        unique: true,
         references: {
-            model: 'pedidos', 
-            key: 'codPedido'  
+            model: 'pedidos',
+            key: 'codPedido'
         }
     },
-    cep: { 
-        type: DataTypes.STRING(9), 
-        allowNull: false 
+    cep: {
+        type: DataTypes.STRING(9),
+        allowNull: false
     },
-    logradouro: { 
-        type: DataTypes.STRING(70), 
-        allowNull: false 
+    logradouro: {
+        type: DataTypes.STRING(70),
+        allowNull: false
     },
-    complemento: { 
-        type: DataTypes.STRING(100), 
-        allowNull: true 
+    complemento: {
+        type: DataTypes.STRING(100),
+        allowNull: true
     },
-    bairro: { 
-        type: DataTypes.STRING(70), 
-        allowNull: false 
+    bairro: {
+        type: DataTypes.STRING(70),
+        allowNull: false
     },
-    localidade: { 
-        type: DataTypes.STRING(70), 
-        allowNull: false 
+    localidade: {
+        type: DataTypes.STRING(70),
+        allowNull: false
     },
-    uf: { 
-        type: DataTypes.STRING(2), 
-        allowNull: false 
+    uf: {
+        type: DataTypes.STRING(2),
+        allowNull: false
     },
-    numero: { 
-        type: DataTypes.STRING(12), 
-        allowNull: false 
-    },    
+    numero: {
+        type: DataTypes.STRING(12),
+        allowNull: false
+    },
     dataEstimada: {
         type: DataTypes.DATEONLY,
         allowNull: true
@@ -54,9 +54,16 @@ const Entrega = db.define('entrega', {
         unique: true
     },
     statusEntrega: {
-        type: DataTypes.ENUM('EM_TRANSITO', 'SAIU_PARA_ENTREGA', 'ENTREGUE', 'EXTRAVIADO'),
+        type: DataTypes.ENUM(
+            'AGUARDANDO_PAGAMENTO',
+            'AGUARDANDO_ENVIO',
+            'EM_TRANSITO',
+            'SAIU_PARA_ENTREGA',
+            'ENTREGUE',
+            'EXTRAVIADO'
+        ),
         allowNull: false,
-        defaultValue: 'EM_TRANSITO'
+        defaultValue: 'AGUARDANDO_PAGAMENTO'
     }
 }, {
     timestamps: false,

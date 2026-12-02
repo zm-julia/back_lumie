@@ -159,6 +159,18 @@ Content-Type: application/json
   ]
 }
 
+### Pedido ACIMA de R$199 (89,90 + 129,90 = 219,80): o frete deve vir GRÁTIS (valorFrete = 0)
+POST {{baseUrl}}/pedidos
+Authorization: Bearer {{tokenCliente}}
+Content-Type: application/json
+
+{
+  "itens": [
+    { "idProduto": 2, "quantidade": 1 },
+    { "idProduto": 3, "quantidade": 1 }
+  ]
+}
+
 ### Histórico de pedidos do cliente logado (com status da entrega)
 GET {{baseUrl}}/pedidos/meus-pedidos
 Authorization: Bearer {{tokenCliente}}
